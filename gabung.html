@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>KataKita</title>
+    <meta name="description" content="Kata Kita: kampanye anti bullying untuk sekolah dan lingkungan yang aman.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <div class="wrap">
+            <a class="brand" href="index.html">Kata<span>Kita</span></a>
+            <nav aria-label="Menu utama">
+                <a href="index.html">Beranda</a>
+                <a href="kenali.html">Kenali Bullying</a>
+                <a href="bertindak.html">Cara Bertindak</a>
+                <a href="gabung.html" aria-current="page">Gabung</a>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <section>
+            <div class="wrap">
+                <h1>Gabung gerakan Kata Kita</h1>
+                <p class="lead">Mulai dari ikrar pribadi, lalu ajak temanmu lewat media sosial.</p>
+            </div>
+        </section>
+        <section class="band">
+            <div class="wrap pledge">
+                <h2>Ikrar saya</h2>
+                <p>Centang semua janji yang siap kamu pegang.</p>
+                <label><input type="checkbox"> Saya tidak akan mengejek, mengucilkan, atau menyakiti teman.</label>
+                <label><input type="checkbox"> Saya akan menolong atau melapor jika melihat bullying.</label>
+                <label><input type="checkbox"> Saya akan berpikir dulu sebelum mengunggah atau mengomentari
+                    sesuatu.</label>
+                <label><input type="checkbox"> Saya akan mendengarkan teman yang sedang kesulitan.</label>
+                <p id="pesan" aria-live="polite"></p>
+            </div>
+        </section>
+        <section>
+            <div class="wrap">
+                <h2>Ikuti dan sebarkan</h2>
+                <p>Pakai tagar <strong>#KataKita</strong> dan <strong>#StopBullying</strong> saat membagikan kampanye
+                    ini.</p>
+                <ul class="social">
+                    <li><a href="https://www.instagram.com/airaaptmlda_/" target="_blank"
+                            rel="noopener">Instagram<small>@airaaptmlda_</small></a></li>
+                </ul>
+            </div>
+        </section>
+        <script>
+            const cb = [...document.querySelectorAll(".pledge input")], pesan = document.getElementById("pesan");
+            cb.forEach(c => c.addEventListener("change", () => {
+                const n = cb.filter(x => x.checked).length;
+                pesan.textContent = n === cb.length ? "Terima kasih! Bagikan ikrarmu dengan #KataKita." : n ? n + " dari " + cb.length + " janji dipilih." : "";
+            }));
+        </script>
+    </main>
+    <footer>
+        <div class="wrap">
+            <p><strong>Kata Kita</strong> – kampanye anti bullying.</p>
+            <p>Butuh bantuan sekarang? Hubungi SAPA 129 (WhatsApp 0811-129-129) atau bicara dengan guru atau orang
+                dewasa yang kamu percaya.</p>
+        </div>
+    </footer>
+</body>
+
+</html>
